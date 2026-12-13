@@ -69,6 +69,16 @@ table.kv td:first-child{color:var(--muted);padding-right:14px;white-space:nowrap
 .fb-name img{width:48px;height:48px;border-radius:12px}
 .fb-links{display:flex;gap:10px;flex-wrap:wrap}
 .fb-links .btn{margin-top:0;margin-right:0}
+.notice{margin:26px 0 0;background:rgba(240,160,48,.1);border:1px solid rgba(240,160,48,.5);border-left:4px solid var(--accent);border-radius:10px;padding:14px 18px}
+.notice strong{color:var(--accent)}
+.cols h3{font-size:16px;margin:22px 0 8px}
+.cols code{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.88em}
+.cols pre{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:13px;margin:8px 0}
+.cols pre,.cols pre code{white-space:pre-wrap;word-break:break-word}
+.cols pre code{background:none;border:0;padding:0}
+.cols ul.plain,.cols ol.steps{padding-left:22px;margin:6px 0 10px}
+.cols ul.plain li,.cols ol.steps li{margin:7px 0}
+table.kv td.grp{color:var(--accent);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding-top:14px}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:10px}
 .shot.has{display:block;aspect-ratio:auto;border:1px solid var(--line);overflow:hidden;text-decoration:none;transition:border-color .15s}
 .shot.has:hover{border-color:var(--accent)}

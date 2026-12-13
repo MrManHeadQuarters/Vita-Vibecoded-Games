@@ -1,0 +1,108 @@
+60 Seconds Vita  -  version 1.00
+An unofficial fan port of 60 Seconds! Reatomized to the PlayStation Vita
+=====================================================================
+
+This is a native PS Vita homebrew remake of the game's engine. It plays the Apocalypse mode in English,
+on every difficulty, with Ted or Dolores: the 60-second scavenge through the house, then survival in the
+shelter journal until the rescue or the end.
+
+THIS DOWNLOAD CONTAINS NONE OF THE GAME'S CONTENT. No art, music, sounds, text or models are included.
+You need your own copy of "60 Seconds! Reatomized" for PC (Steam). The converter in this kit turns the
+files of the game you own into the data the Vita app reads, on your own computer. Keep that converted
+data for your own device: don't share it.
+
+60 Seconds! Reatomized is made by Robot Gentleman, who own all of its art, music, sound, writing, fonts,
+models and design. This port is not made, endorsed or supported by Robot Gentleman. Please buy the game.
+
+
+WHAT'S IN THIS KIT
+------------------
+  sixty.vpk          the Vita app (bubble "60 Seconds Vita", title ID SXTY00060)
+  converter/         the converter (Python and shell scripts) that makes the game data
+  source/            the port's full source code
+  THIRD_PARTY.txt    the libraries the app is built with
+
+
+WHAT YOU NEED
+-------------
+  - A PS Vita or PS TV with HENkaku/Enso and VitaShell (tested on a Vita 1000, firmware 3.73).
+  - About 80 MB free on ux0:.
+  - 60 Seconds! Reatomized installed from Steam on a PC.
+  - Windows 10/11 with WSL (Ubuntu 24.04), or Linux. Python 3.12.
+
+
+STEP 1: MAKE THE GAME DATA (once)
+---------------------------------
+1. Windows only: install WSL if you don't have it. In PowerShell as administrator run
+       wsl --install -d Ubuntu-24.04
+   and restart. Open "Ubuntu" from the Start menu to get a Linux shell.
+
+2. Unpack this kit somewhere, then in the Linux shell go to its converter folder. For example, if the kit
+   is in your Windows Downloads folder:
+       cd "/mnt/c/Users/<your Windows user>/Downloads/60SecondsVita-1.00/converter"
+
+3. Install what the converter needs (asks for your Linux password once):
+       bash tools/setup_converter.sh
+
+4. Convert. If Steam installed the game in the usual place on drive C:
+       bash tools/convert_game_data.sh
+   Otherwise give the game's folder (the one that holds 60SecondsReatomized_Data), as a Linux path:
+       bash tools/convert_game_data.sh "/mnt/d/SteamLibrary/steamapps/common/60 Seconds! Reatomized"
+   It takes a while (around half an hour or more). When it ends it lists four files in out/60s_vita/:
+   survival.pak, scavenge.pak, menu.pak and events.bin.
+
+
+STEP 2: INSTALL ON THE VITA
+---------------------------
+1. On the Vita, open VitaShell and press SELECT to start FTP (or connect over USB).
+2. Create the folder ux0:data/60s_vita/ and copy the four files from converter/out/60s_vita/ into it.
+3. Copy sixty.vpk to the Vita (for example to ux0:data/), highlight it in VitaShell, press X and install.
+4. Start "60 Seconds Vita" from the home screen.
+
+Updating to a newer version of the app keeps the data and your saves. A newer kit may need the data made
+again: its notes will say so.
+
+
+CONTROLS
+--------
+  Main menu      D-pad / left stick, X           choose, select
+                 O                               back out of a panel
+                 front touch                     buttons, pictures and sliders in the panels
+  Scavenge       left stick                      walk
+                 right stick                     turn
+                 L / R                           strafe
+                 X                               grab, or drop in the shelter
+  Shelter        left stick                      move the hand
+                 X                               open the journal, select
+                 O                               put the journal away
+                 L / R                           turn the page
+                 Triangle                        go to "end day"
+  Anywhere       START                           pause
+                 L + START                       frame-rate and memory overlay
+                 SELECT                          save a screenshot (ux0:data/60s_vita/shot.bmp)
+                 START + SELECT                  quit
+
+
+FILES ON THE VITA
+-----------------
+  ux0:data/60s_vita/*.pak, events.bin   the game data you converted
+  ux0:data/60s_vita/save/meta.txt       volumes, statistics and achievements
+  ux0:data/60s_vita/log.txt             the log of the last session (attach it to bug reports)
+
+
+DIFFERENCES FROM THE PC GAME
+----------------------------
+  - Apocalypse mode only: no Scavenge-only, Survival-only, challenges or Reatomized extras.
+  - English only.
+  - The sound is rebuilt: the same sounds and music, simpler mixing, stereo panning.
+  - Achievements and statistics are kept on the Vita. There are no Steam services.
+  - Textures are reduced to suit the Vita's screen and memory.
+  - Bad events (raiders, disasters...) are rarer in the first weeks and grow more likely later.
+
+
+TROUBLESHOOTING
+---------------
+  - The app closes at once or shows only black: check that the four files are in ux0:data/60s_vita/
+    (not in a subfolder) and that they come from the same kit version as the app.
+  - "no game at ...": give the game folder as the first argument, as a Linux path (/mnt/c/..., /mnt/d/...).
+  - The converter stops with a Python error: run tools/setup_converter.sh again, then try once more.
